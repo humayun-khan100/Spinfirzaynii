@@ -1,0 +1,100 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Spin to Win 💖</title>
+<style>
+body{
+    margin:0;
+    font-family:Arial,sans-serif;
+    display:flex;
+    flex-direction:column;
+    justify-content:center;
+    align-items:center;
+    min-height:100vh;
+    background:linear-gradient(135deg,#ffd6e7,#ffeccf);
+}
+h1{margin-bottom:20px;}
+.wheel{
+    width:320px;
+    height:320px;
+    border-radius:50%;
+    border:8px solid #333;
+    position:relative;
+    overflow:hidden;
+    transition:transform 5s cubic-bezier(.17,.67,.14,1);
+    background:
+    conic-gradient(
+      #ffb3c6 0deg 90deg,
+      #ffd6a5 90deg 180deg,
+      #caffbf 180deg 270deg,
+      #a0c4ff 270deg 360deg
+    );
+}
+.label{
+    position:absolute;
+    width:50%;
+    left:50%;
+    top:50%;
+    transform-origin:0 0;
+    font-weight:bold;
+}
+.pointer{
+    width:0;height:0;
+    border-left:18px solid transparent;
+    border-right:18px solid transparent;
+    border-top:35px solid #222;
+    margin-bottom:10px;
+}
+button{
+    margin-top:25px;
+    padding:12px 24px;
+    font-size:18px;
+    border:none;
+    border-radius:10px;
+    cursor:pointer;
+}
+#result{
+    margin-top:20px;
+    font-size:22px;
+    font-weight:bold;
+}
+</style>
+</head>
+<body>
+<h1>🎡 Spin to Win 💖</h1>
+<div class="pointer"></div>
+<div class="wheel" id="wheel">
+  <div class="label" style="transform:rotate(45deg) translate(20px,-10px);">💄 Makeup</div>
+  <div class="label" style="transform:rotate(135deg) translate(20px,-10px);">💇 Hair Care</div>
+  <div class="label" style="transform:rotate(225deg) translate(20px,-10px);">✨ Skin Care</div>
+  <div class="label" style="transform:rotate(315deg) translate(20px,-10px);">💅 Nail Care</div>
+</div>
+
+<button onclick="spin()">SPIN</button>
+<div id="result"></div>
+
+<script>
+let currentRotation = 0;
+const options = ["💄 Makeup","💇 Hair Care","✨ Skin Care","💅 Nail Care"];
+
+function spin(){
+    const wheel = document.getElementById("wheel");
+    const result = document.getElementById("result");
+
+    const winner = Math.floor(Math.random()*4);
+    const extra = 360*5;
+    const target = extra + (360 - winner*90 - 45);
+
+    currentRotation += target;
+    wheel.style.transform = `rotate(${currentRotation}deg)`;
+
+    result.textContent = "";
+    setTimeout(()=>{
+        result.textContent = "Winner: " + options[winner] + " 🎉";
+    },5000);
+}
+</script>
+</body>
+</html>
